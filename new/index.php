@@ -1,0 +1,129 @@
+<? $page = 'rentals'; ?>
+<? $title = 'Bigs Car Rental Antigua - Cars, Jeeps, Trucks, Vans and Luxury Vehicles'; ?>
+<? $description = 'Reliable rental cars in Antigua and best service on the island. Bigs make its easy to stop searching and start driving.'; ?>
+<? include_once 'includes/header.php'; ?>
+
+	<section class="masthead background-img">
+		<div class="background"></div>
+		<div class="section-inner-wrap">
+			<hgroup>
+				<h1>Bigs Car Rental</h1>
+				<!-- <h3>Welcome to Antigua - We'll show you around</h3> -->
+				<h2 id="book-now">Book Now:</h2>
+			</hgroup>
+			
+			<script src="https://bigs-car-rental-2.bigscarrental.com/public/car-rental/integrations/assets/integrator"></script><div class="hq-rental-software-integration"     data-integrator_link="https://bigs-car-rental-2.bigscarrental.com/public/car-rental/integrations"             data-brand="xpoaimmo-ug8h-escv-ywvj-9s2vctvhv49l"          data-snippet="reservation-form"     data-skip_language=""               data-skip_redirect="1"          data-reservation_page="https://bigscarrental.com/new/reservation-form.php"          data-layout="vertical"          data-currency=""                         data-rate_type_uuid=""          data-referral=""></div>
+			<!-- <div class="quick-search-box">
+				<h3>Build Your Quote</h3>
+				<form>
+					<label for="rental-form-pickup">Pick Up On:</label>
+					<input type="text" id="rental-form-pickup" name="rental-form-pickup" class="date date-range start" value="<? $t = new DateTime('tomorrow'); echo $t->format('m/d/Y'); ?>" readonly="readonly" />
+					<label for="rental-form-dropoff">Return On:</label>
+					<input type="text" id="rental-form-dropoff" name ="rental-form-dropoff" class="date date-range end" readonly="readonly" />
+					<a href="#" class="submit button" id="quick-search-submit">Find Your Vehicle</a>
+				</form>
+				<p class="smallprint">Or <a class="scroll-to" data-scrolltarget="section.vehicle-select" href="#">see the vehicles</a> first.</p>
+				<div id="vehicle-slideshow">
+					<img src="images/vehicles-slideshow/kia_rio.png" width="250" height="125" alt="Kia Rio" />
+					<img src="images/vehicles-slideshow/jeep_wrangler.png" width="250" height="125" alt="Suzuki APV" />
+					<img src="images/vehicles-slideshow/toyota_prado.png" width="250" height="125" alt="Toyota Prado" />
+				</div>
+			</div>
+		</div> -->
+	</section>
+
+	<section class="features background-solid">
+		<div class="section-inner-wrap">
+			
+			<hgroup>
+				<h2>Need a Rental Car in Antigua?</h2>
+				<h3>Bigs Car Rental offers:</h3>
+			</hgroup>
+			<div class="feature-box">
+				<img src="images/icon/81-dashboard.png" alt="81-dashboard" width="28" height="28" />
+				<h4>24h Roadside Assistance</h4>
+				<p>If you breakdown or have any problems, just give us a call and we'll be by your side ASAP!</p>
+			</div>
+			<div class="feature-box">
+				<img src="images/icon/123-id-card.png" alt="123-id-card" width="24" height="17" />
+				<h4>Temporary Driving Licence</h4>
+				<p>We'll provide all the required documents for driving in Antigua. This cost is US$20 (US$22 by card).</p>
+			</div>
+			<div class="feature-box">
+				<img src="images/icon/103-map.png" alt="103-map" width="26" height="21" />
+				<h4>Free Islandwide Delivery &amp; Pickup</h4>
+				<p>Whether you're at the airport or your hotel, we'll deliver and pickup your vehicle directly to you.</p>
+			</div>
+			<div class="feature-box">
+				<img src="images/icon/192-credit-card.png" alt="192-credit-card" width="28" height="18" />
+				<h4>Easy Payment</h4>
+				<p>We accept all major credit cards to book vehicles.</p>
+			</div>
+			<p class="center clear"><br />'Bigs Car Rental and Taxi Service' was started by Antiguan Entrepreneur Kirk Browne in 2001. The purpose of this venture was to provide fast reliable transportation to visitors to the island. We started with a fleet of three cars. Remaining true to our commitment to excellent service, we have grown to accommodate over 60 rentals at one time, provide the best taxi service on the island and offer high quality transfers for VIPs from yachts to private jets and many more.</p>
+			<div class="clear"></div>
+		</div>
+	</section>
+
+	<section class="testimonials background-img">
+		<div class="section-inner-wrap">
+			<p class="testimonial-box">"They were so helpful every step of the way, I wouldn't recommend any other car rental company on the island!"</p>
+		</div>
+	</section>
+
+	<section class="vehicle-select background-solid">
+		<div class="section-inner-wrap">
+			<hgroup>
+				<h2>Our Rental Fleet</h2>
+				<!-- <h3>Select a vehicle to build your quote</h3> -->
+			</hgroup>
+			<nav class="vehicle-select">
+				<a class="current" href="#" id="vehicletype-all">All</a> |
+				<a href="#" id="vehicletype-compact">Compact</a> |
+				<a href="#" id="vehicletype-midsize">Mid Size</a> |
+				<a href="#" id="vehicletype-jeep">Jeep</a> |
+				<a href="#" id="vehicletype-truck">Truck</a> |
+				<a href="#" id="vehicletype-van">Van</a> |
+				<a href="#" id="vehicletype-luxury">Luxury</a>
+			</nav>
+			<select class="vehicle-select">
+				<option value="all" selected="selected">All Vehicles</option>
+				<option value="compact">Compact Vehicles</option>
+				<option value="midsize">Mid Size Vehicles</option>
+				<option value="jeep">Jeeps</option>
+				<option value="truck">Trucks</option>
+				<option value="van">Vans</option>
+				<option value="luxury">Luxury Vehicles</option>
+			</select>
+			<div class="vehicle-select-all-vehicles">
+				<?
+					if ($result = mysqli_query($con, "SELECT * FROM vehicles WHERE showing='1' && type!='vip' && type!='taxi' ORDER BY price_day, vehicle")) {
+						$vehicles = $result;
+						$rows = array();
+						while ($row = mysqli_fetch_assoc($vehicles)) { $rows[] = $row; }
+					} else {
+						echo 'error';
+					}
+				  
+				?>
+				<? foreach($rows as $vehicle) : ?>
+					<div class="vehicle-select-car vehicletype-<? echo $vehicle['type']; ?>" data-vehicletype="<? echo $vehicle['type'] ?>">
+						<h4><? echo $vehicle['vehicle']; ?></h4>
+
+						<img src="images/vehicles/<? echo $vehicle['slug']; ?>.jpg" width="250" height="125" />
+						<table><tr>
+							<td title="Holds 5 People"><img src="images/icon/people.png" width="20" height="20" /> <? echo $vehicle['people']; ?></td>
+							<td title="4-Wheel Drive"><img src="images/icon/4wd.png" width="20" height="20" /> <? echo $vehicle['4wd'] ? '4wd' : '2wd'; ?></td>
+							<td title="<? echo $vehicle['manual'] ? 'Automatic or Manual' : 'Automatic'; ?> Transmission"><img src="images/icon/transmission.png" width="20" height="20" /> <? echo $vehicle['manual'] ? 'a/m' : 'a'; ?></td>
+						</tr></table>
+						<table class="price">
+							<tr><? if($vehicle['price_twoday']): ?><td><img src="images/icon/price.png" width="20" height="20" /> us$<? echo $vehicle['price_twoday'] ?> per Day</td><? endif; ?></tr>
+							<tr><? if($vehicle['price_day']): ?><td><img src="images/icon/price.png" width="20" height="20" /> us$<? echo $vehicle['price_day'] ?> (Single Day)</td><? endif; ?></tr>
+						</table>
+						<a href="#" class="button vehicle-submit" data-vehicle-slug="<? echo $vehicle['slug']; ?>">Select Vehicle</a>
+					</div>
+				<? endforeach; ?>
+			</div>
+		</div>
+	</section>
+
+<? include_once 'includes/footer.php'; ?>

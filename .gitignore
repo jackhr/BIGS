@@ -1,0 +1,11 @@
+env.php
+
+# Local environment and server files
+.ftpquota
+
+# Logs
+error_log
+*.log
+
+# macOS metadata
+.DS_Store
