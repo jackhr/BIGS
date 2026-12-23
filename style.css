@@ -388,3 +388,56 @@ footer .copyright { padding: 0 0 0 0; opacity: 0.5; }
 	footer nav a:last-child { border-bottom: none }
 
 }
+
+/* ========== FAQ Accordion ========== */
+
+#faq-page section.features { padding-bottom: 60px; }
+.faq-intro { color: #666; font-size: 1.1em; margin-bottom: 30px; }
+.faq-list { max-width: 780px; margin: 0 auto; }
+.faq-toggle {
+	background: #FFF; border: 1px solid #E6ECF1; border-radius: 10px;
+	margin: 0 0 12px; box-shadow: 0 1px 3px rgba(20,60,90,0.06);
+	transition: box-shadow .2s, border-color .2s;
+}
+.faq-toggle:hover { border-color: #C9DCEA; box-shadow: 0 4px 14px rgba(20,60,90,0.08); }
+.faq-toggle[open] { border-color: #3392CC; box-shadow: 0 6px 20px rgba(51,146,204,0.15); }
+.faq-toggle summary {
+	display: block; list-style: none; cursor: pointer; position: relative;
+	padding: 18px 60px 18px 24px; text-align: left;
+	font-family: 'Alegreya Sans SC', 'Helvetica', 'Helvetica Neue', sans-serif;
+	font-size: 1.25em; font-weight: 700; color: #2A3B47; letter-spacing: .02em;
+}
+.faq-toggle summary::-webkit-details-marker { display: none; }
+.faq-toggle summary::marker { content: ""; }
+.faq-toggle summary::after {
+	content: ""; position: absolute; right: 24px; top: 50%;
+	width: 9px; height: 9px; margin-top: -7px;
+	border-right: 2px solid #3392CC; border-bottom: 2px solid #3392CC;
+	transform: rotate(45deg); transition: transform .25s, margin-top .25s;
+}
+.faq-toggle[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq-toggle[open] summary { color: #3392CC; }
+.faq-toggle p {
+	max-width: none; text-align: left; margin: 0; padding: 0 24px 20px;
+	color: #555; font-size: 1.05em; line-height: 1.55em;
+}
+
+/* ========== Home Rental Info (over parallax bg) ========== */
+
+section.rental-info { padding: 60px 0; }
+.rental-info-title {
+	text-align: center; color: #FFF; margin-bottom: 30px;
+	text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.rental-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.rental-info-card {
+	background: rgba(255,255,255,0.92); border-radius: 10px;
+	padding: 20px 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+	-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.rental-info-card h3 { text-align: left; color: #3392CC; margin: 0 0 6px; }
+.rental-info-card p { text-align: left; max-width: none; margin: 0; padding: 0; color: #444; }
+.rental-info-more { margin-top: 30px; }
+@media (max-width: 700px) {
+	.rental-info-grid { grid-template-columns: 1fr; }
+}

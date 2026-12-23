@@ -16,7 +16,7 @@ if($page=='rentals') {
 	<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
 	<meta name="description" content="<?php echo $description ?>" />
 	<title><?php echo $title ?></title>
-	<link type="text/css" rel="stylesheet" href="style.css" />
+	<link type="text/css" rel="stylesheet" href="style.css?v=<?php echo filemtime(__DIR__ . '/../style.css'); ?>" />
 	<link type="text/css" rel="stylesheet" href="js/datetimepicker/jquery.datetimepicker.css" />
 	<link type="text/css" rel="stylesheet" href="js/validity/jquery.validity.css" />
 </head>

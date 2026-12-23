@@ -64,9 +64,52 @@
 		</div>
 	</section>
 
-	<section class="testimonials background-img">
+	<section class="testimonials rental-info background-img">
 		<div class="section-inner-wrap">
-			<p class="testimonial-box">"They were so helpful every step of the way, I wouldn't recommend any other car rental company on the island!"</p>
+			<h2 class="rental-info-title">Things to Know About Your Rental</h2>
+			<div class="rental-info-grid">
+				<div class="rental-info-card">
+					<h3>Where are you located?</h3>
+					<p>We have two locations: English Harbour and the Airport.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>How old do I need to be to rent?</h3>
+					<p>Renters should be at least 21 years old.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>Do I need a local driver's permit?</h3>
+					<p>All non-OECS driver's license holders must obtain a temporary driver's permit to drive on island. We provide temporary driver's licenses at our office.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>When does my rental period end?</h3>
+					<p>Your rental period ends at the same time as pickup. For example, if you pick up at 8:30am on 1 February, return by 8:30am on 3 February. There will be an hourly charge for late returns; the amount varies based on the vehicle.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>What is the fuel policy?</h3>
+					<p>Vehicles should be returned with the same amount of fuel you received them with. If the vehicle is returned short of fuel, you will be charged per one-eighth of a tank or any part thereof. The cost per one-eighth varies based on the type of vehicle.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>Are your vehicles insured?</h3>
+					<p>All our vehicles are Third Party Insured, which covers authorised drivers if they injure someone or damage someone else's property while using the vehicle in accordance with the rental agreement. For added coverage, purchase LDW.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>What is LDW (Loss Damage Waiver)?</h3>
+					<p>LDW, where allowed, is not insurance and is not mandatory. If you accept it at the daily rate and the car is used per the agreement, Bigs Car Rental will assume all loss or damage to the car except for the amount of &lsquo;RESPONSIBILITY.&rsquo; If you do not accept LDW, you owe for all loss or damage to the car. Your responsibility also includes theft and vandalism. LDW does not cover damage to rims, tyres, interior, windshields, electronic keys, key fobs and fuel.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>Are there cleaning fees?</h3>
+					<p>A cleaning fee of US$200.00 may be charged if you return the vehicle excessively dirty, with a stained, sandy or wet interior, or with offensive odours such as smoke and fish.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>Can I smoke in the vehicle?</h3>
+					<p>No. Absolutely no smoking is allowed in our vehicles.</p>
+				</div>
+				<div class="rental-info-card">
+					<h3>Is a security deposit required?</h3>
+					<p>We require a blank, signed credit card charge slip to hold for the duration of your rental for incidental damages. This slip is destroyed or returned at the end of the rental so long as the vehicle is returned in the same condition as delivered at the beginning of your rental.</p>
+				</div>
+			</div>
+			<p class="rental-info-more"><a class="button invert" href="faq.php">See all FAQs</a></p>
 		</div>
 	</section>
 
