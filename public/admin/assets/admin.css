@@ -71,6 +71,10 @@ code { font-size: .85em; word-break: break-all; color: var(--muted); }
 }
 .card.narrow { max-width: 560px; }
 .card.wide-ish { max-width: 760px; }
+/* Narrow screens sit in the middle of the page, with any message above them at the same width. */
+.card.narrow, .card.wide-ish { margin-left: auto; margin-right: auto; }
+.admin-main:has(> .card.narrow) > .flash { max-width: 560px; margin-left: auto; margin-right: auto; }
+.admin-main:has(> .card.wide-ish) > .flash { max-width: 760px; margin-left: auto; margin-right: auto; }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
 .card-head h1 { margin: 0; }
 .card-head .tabs { margin: 0; border: 0; }
