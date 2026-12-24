@@ -3,7 +3,7 @@
 $page = 'taxi';
 $path = '/taxi';
 $title = 'Bigs Taxi Services Antigua - Book Online, Reliable and Efficient';
-$description = 'Book your Antigua Taxi online with Bigs. Call us on +1 (268) 773-9900 to book for today.';
+$description = 'Book your Antigua Taxi online with Bigs. Call us on +1 (268) 772-9900 to book for today.';
 $scripts = captcha_script();
 include __DIR__ . '/../partials/header.php';
 ?>

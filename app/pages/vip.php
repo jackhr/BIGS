@@ -3,7 +3,7 @@
 $page = 'vip';
 $path = '/vip';
 $title = 'Bigs VIP Services Antigua - Private Jet / Yacht Transfer - Book Online';
-$description = 'Reserve a VIP Escort in Antigua online here with Bigs. Call us on +1 (268) 773-9900 to book for today.';
+$description = 'Reserve a VIP Escort in Antigua online here with Bigs. Call us on +1 (268) 772-9900 to book for today.';
 $scripts = captcha_script();
 include __DIR__ . '/../partials/header.php';
 ?>

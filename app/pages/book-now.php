@@ -3,7 +3,7 @@
 $page = 'book-now';
 $path = '/book-now';
 $title = 'Bigs Car Rental Antigua - Book Vehicle Online Here';
-$description = 'Get a quote and book your rental car online easily with Bigs. Call us on +1 (268) 773-9900 to book for today.';
+$description = 'Get a quote and book your rental car online easily with Bigs. Call us on +1 (268) 772-9900 to book for today.';
 include __DIR__ . '/../partials/header.php';
 ?>
 
