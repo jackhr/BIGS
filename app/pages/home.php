@@ -63,7 +63,7 @@ $categories = array_filter(VEHICLE_CATEGORIES, static fn (string $type): bool =>
     </section>
 
 <?php if ($faqs !== []) { ?>
-    <section class="testimonials rental-info background-img">
+    <section class="rental-info">
         <div class="section-inner-wrap">
             <h2 class="rental-info-title">Things to Know About Your Rental</h2>
             <div class="rental-info-grid">
@@ -74,7 +74,7 @@ $categories = array_filter(VEHICLE_CATEGORIES, static fn (string $type): bool =>
                 </div>
 <?php } ?>
             </div>
-            <p class="rental-info-more"><a class="button invert" href="/faq">See all FAQs</a></p>
+            <p class="rental-info-more"><a class="button" href="/faq">See all FAQs</a></p>
         </div>
     </section>
 <?php } ?>
@@ -109,10 +109,10 @@ $categories = array_filter(VEHICLE_CATEGORIES, static fn (string $type): bool =>
                     </tr></table>
                     <table class="price">
 <?php if ((float) $vehicle['price_twoday'] > 0) { ?>
-                        <tr><td><img src="<?= e(asset('img/icon/price.png')) ?>" width="20" height="20" alt=""> us$<?= e(vehicle_price($vehicle['price_twoday'])) ?> per Day</td></tr>
+                        <tr><td><img src="<?= e(asset('img/icon/price.png')) ?>" width="20" height="20" alt=""> <strong>US$<?= e(vehicle_price($vehicle['price_twoday'])) ?></strong> per day</td></tr>
 <?php } ?>
 <?php if ((float) $vehicle['price_day'] > 0) { ?>
-                        <tr><td><img src="<?= e(asset('img/icon/price.png')) ?>" width="20" height="20" alt=""> us$<?= e(vehicle_price($vehicle['price_day'])) ?> (Single Day)</td></tr>
+                        <tr><td><img src="<?= e(asset('img/icon/price.png')) ?>" width="20" height="20" alt=""> US$<?= e(vehicle_price($vehicle['price_day'])) ?> single day</td></tr>
 <?php } ?>
                     </table>
                 </div>

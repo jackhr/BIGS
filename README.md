@@ -77,7 +77,7 @@ details, About, Book Now), the menu and footer in `app/partials/`, and the reque
 `staging` into `main` on GitHub → merge.
 
 Styles are in `public/assets/css/site.css`; behaviour (header, menu, fleet filter, request forms) in
-`public/assets/js/site.js`. The fonts (Alegreya, Alegreya Sans SC) are in `public/assets/fonts/`.
+`public/assets/js/site.js`. The font (Plus Jakarta Sans, SIL Open Font License) is in `public/assets/fonts/`.
 
 **The HQ booking widget** (`app/pages/home.php` and `app/pages/book-now.php`) loads HQ's script, which loads more
 from HQ's own hosts. The browser only allows the hosts listed under `csp` in `config/config.php`. If the booking

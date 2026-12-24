@@ -37,7 +37,7 @@ $nav = [
     <meta property="og:description" content="<?= e($description) ?>">
     <meta property="og:image" content="<?= e(url('/assets/img/bgs/AntiguaShirleyHeightsView-TSstock-iSP5064704Large.jpg')) ?>">
     <link rel="icon" type="image/png" href="<?= e(asset('img/bigs-logo.png')) ?>">
-    <link rel="preload" href="<?= e(asset('fonts/alegreya-sans-sc-700.woff2')) ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?= e(asset('fonts/plus-jakarta-sans.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
     <script src="<?= e(asset('js/site.js')) ?>" defer></script>
 <?php foreach ($scripts as $script) { ?>

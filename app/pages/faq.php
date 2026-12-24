@@ -19,7 +19,7 @@ include __DIR__ . '/../partials/header.php';
     <section class="features background-solid">
         <div class="section-inner-wrap">
             <hgroup>
-                <h2>Frequently Asked Questions</h2>
+                <h2>Questions &amp; Answers</h2>
             </hgroup>
             <p class="faq-intro">Everything you need to know before you pick up your keys. Can't find an answer? <a href="/contact">Get in touch</a>.</p>
             <div class="faq-list">
