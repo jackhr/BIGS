@@ -1,0 +1,14 @@
+{
+  "name": "bigs-car-rental",
+  "repo": "BIGS",
+  "domain": "bigscarrental.com",
+  "staging_domain": "staging.bigscarrental.com",
+  "cpanel_user": "",
+  "php": "8.3",
+  "database": true,
+  "admin": true,
+  "exceptions": [
+    { "name": "hq-rentals", "why": "HQ Rentals booking widget on the home page and /book-now (script and frame from bigs-car-rental-2.bigscarrental.com; hosts listed in config csp)" },
+    { "name": "hcaptcha", "why": "Spam check on the taxi and VIP escort forms (script and frame from hcaptcha.com; hosts listed in config csp)" }
+  ]
+}
