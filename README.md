@@ -9,8 +9,9 @@ menu) and Book Now.
 - **Rental bookings are made in the HQ Rentals widget**: the booking box on the home page sends customers to
   `/book-now`, where HQ's booking steps run. HQ Rentals is the company's rental software
   (bigs-car-rental-2.bigscarrental.com); this site never sees a booking.
-- **Taxi and VIP escort requests** are forms on `/taxi` and `/vip`. Each request is emailed to the office (the
-  addresses in `CONTACT_EMAIL`) and is not stored. The forms have a hidden spam field, a rate limit and hCaptcha.
+- **Taxi and VIP escort requests** are forms on `/taxi` and `/vip`. Each request is stored (`transfer_requests`,
+  listed in the admin under Requests, where the office marks it confirmed or cancelled) and emailed to the office
+  (the addresses in `CONTACT_EMAIL`). The forms have a hidden spam field, a rate limit and hCaptcha.
 - **Content is edited in the admin portal** at `/admin`: the vehicles and their three fleets (rental, taxi,
   VIP), the home page intro and its feature boxes, the FAQ (starred questions also appear on the home page under
   "Things to Know About Your Rental") and the Antigua page's text and links. Formatted texts are written in a
@@ -43,6 +44,9 @@ pages; keep it in step when a page is added.
 in place, with the message as a pop-up at the bottom. Every change is recorded in the audit log, with what it
 was before and after.
 
+- **Requests** (the first screen after logging in). Every taxi and VIP escort request, newest first, with the
+  number still New next to "Requests" in the menu. Filter by status or by taxi/VIP; open one for the customer's
+  details and mark it Confirmed or Cancelled. Customers' details are not written to the audit log.
 - **Vehicles.** One tab per fleet, and one with every vehicle:
   - *Rental fleet*: the vehicles on the home page under "Our Rental Fleet", with their prices. The filter tabs
     above them (Compact, Mid Size, Jeep, Truck, Van, Luxury) come from each vehicle's category; a tab only

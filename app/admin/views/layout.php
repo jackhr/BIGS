@@ -24,6 +24,8 @@ $current = static fn (string $href): string => ($path === $href || str_starts_wi
     </a>
     <?php if ($user !== null): ?>
         <nav class="admin-nav">
+            <?php $newRequests = admin_new_request_count(); ?>
+            <a href="/admin/requests" class="<?= $current('/admin/requests') ?>">Requests<?php if ($newRequests > 0): ?> <span class="count" title="New requests"><?= e($newRequests) ?></span><?php endif; ?></a>
             <a href="/admin/vehicles" class="<?= $current('/admin/vehicles') ?>">Vehicles</a>
             <a href="/admin/home-page" class="<?= $current('/admin/home-page') ?>">Home page</a>
             <a href="/admin/faq" class="<?= $current('/admin/faq') ?>">FAQ</a>

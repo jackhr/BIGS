@@ -10,8 +10,8 @@ use Core\View;
 
 /*
  * The taxi and VIP escort request forms (POST /api/taxi and /api/vip, sent by public/assets/js/site.js): the spam
- * checks (hidden field, rate limit, hCaptcha) and the email to the office. Requests are not stored: the email is
- * the request, as on the old site. Bookings for rental cars go through HQ Rentals, not through here.
+ * checks (hidden field, rate limit, hCaptcha), storing the request (transfer_requests, listed in the admin under
+ * Requests) and the email to the office. Bookings for rental cars go through HQ Rentals, not through here.
  */
 
 const FORM_HONEYPOT = 'h826r2whj4fi_cjz8jxs2zuwahhhk6';
@@ -21,6 +21,12 @@ const TRANSFER_KINDS = [
     'taxi' => ['Taxi Request - BigsCarRental.Com', 'a Taxi'],
     'vip' => ['VIP Escort Request - BigsCarRental.Com', 'a VIP Escort'],
 ];
+
+/** What the office can mark a stored request as (the admin's Requests screens). */
+const REQUEST_STATUSES = ['new' => 'New', 'confirmed' => 'Confirmed', 'cancelled' => 'Cancelled'];
+
+/** How the admin names each kind of request. */
+const REQUEST_KINDS = ['taxi' => 'Taxi', 'vip' => 'VIP escort'];
 
 /** Addresses from config notify.<which> (comma-separated in .env). @return list<string> */
 function notify_addresses(string $which): array
@@ -73,11 +79,12 @@ function rate_limit_allow(string $scope, string $ip, int $max, int $windowSecond
 }
 
 /**
- * Checks a taxi or VIP escort request and emails it to the office. Returns null when sent, or a message for the
- * customer. The rules are the old site's: name, email, both places, date and time and 1 to 99 passengers are
- * required; the phone is optional; the earliest date is tomorrow (call to book for today), the latest a year ahead.
+ * Checks a taxi or VIP escort request, stores it and emails it to the office. Returns null when done, or a message
+ * for the customer. The rules are the old site's: name, email, both places, date and time and 1 to 99 passengers
+ * are required; the phone is optional; the earliest date is tomorrow (call to book for today), the latest a year
+ * ahead. Once stored, the request is not lost if the email fails: the office sees it in the admin.
  */
-function transfer_request_send(string $kind, array $data): ?string
+function transfer_request_send(string $kind, array $data, string $ip = ''): ?string
 {
     [$subject, $what] = TRANSFER_KINDS[$kind];
     $name = form_field($data, 'name', 120);
@@ -121,10 +128,18 @@ function transfer_request_send(string $kind, array $data): ?string
         return 'Please choose a date within the next year.';
     }
 
+    Db::exec(
+        'INSERT INTO transfer_requests (created_at, kind, status, name, email, phone, pickup_from, destination, ride_date,
+            ride_time, passengers, details, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        [date('Y-m-d H:i:s'), $kind, 'new', $name, $email, $phone, $from, $to, $date->format('Y-m-d'),
+            $time->format('H:i:s'), $passengers, $details, mb_substr($ip, 0, 45)]
+    );
+    $id = Db::insertId();
+
     $recipients = notify_addresses('requests');
     if ($recipients === []) {
-        error_log('Request form: CONTACT_EMAIL is not set');
-        return 'Unable to send right now. Please try again, or call us.';
+        error_log('Request form: ' . $kind . ' request #' . $id . ' stored, but CONTACT_EMAIL is not set so it was not emailed');
+        return null;
     }
     $html = View::render(BASE_PATH . '/app/partials/emails/transfer.php', [
         'what' => $what,
@@ -139,8 +154,9 @@ function transfer_request_send(string $kind, array $data): ?string
         'details' => $details,
     ]);
     if (!Mail::send($recipients, $subject, $html, replyTo: $email)) {
-        error_log('Request form: the ' . $kind . ' request email could not be sent');
-        return 'We couldn\'t send your request. Please try again, or call us.';
+        error_log('Request form: ' . $kind . ' request #' . $id . ' stored, but the email could not be sent');
+        // Stored, so the office can still see it in the admin; tell the customer to make sure.
+        return 'Your request was saved, but we could not email it. Please call us on +1 (268) 772-9900 to make sure we have it.';
     }
     return null;
 }

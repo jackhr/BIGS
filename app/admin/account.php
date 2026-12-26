@@ -9,7 +9,7 @@ use Core\Request;
 use Core\Response;
 
 /** Where the admin opens: the vehicles (bookings are in HQ Rentals). */
-const ADMIN_HOME = '/admin/vehicles';
+const ADMIN_HOME = '/admin/requests';
 
 /*
  * The account screens every site keeps: log in/out, change password, admin users, audit log.

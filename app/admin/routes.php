@@ -12,6 +12,7 @@ use Core\Admin\AdminRoutes;
 
 require __DIR__ . '/admin.php';
 require __DIR__ . '/account.php';
+require __DIR__ . '/requests.php';
 require __DIR__ . '/vehicles.php';
 require __DIR__ . '/content.php';
 
@@ -27,6 +28,11 @@ return static function (AdminRoutes $admin): void {
     $admin->post('/users', 'admin_user_add');
     $admin->post('/users/{id}/delete', 'admin_user_delete');
     $admin->get('/audit', 'admin_audit');
+
+    // Taxi and VIP escort requests from the site's forms (rental bookings are in HQ Rentals).
+    $admin->get('/requests', 'admin_requests');
+    $admin->get('/requests/{id}', 'admin_request');
+    $admin->post('/requests/{id}/status', 'admin_request_status');
 
     // Vehicles and the three fleets (rental, taxi, VIP). Bookings are in HQ Rentals.
     $admin->get('/vehicles', 'admin_vehicles');

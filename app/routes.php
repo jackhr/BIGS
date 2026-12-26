@@ -11,7 +11,7 @@ use Core\View;
 /*
  * URL => page. Page templates live in app/pages/. Rental bookings are made in the HQ Rentals widget (home page
  * and /book-now); this site shows the fleets and the page texts (from the database, edited in the admin) and
- * sends the taxi and VIP escort requests.
+ * stores and sends the taxi and VIP escort requests.
  */
 
 return static function (Router $router): void {
@@ -41,7 +41,7 @@ return static function (Router $router): void {
                 [$message, $status] = $refused;
                 return Response::json(['success' => false, 'message' => $message, 'status' => $status, 'data' => []], $status);
             }
-            $error = transfer_request_send($kind, $data);
+            $error = transfer_request_send($kind, $data, $request->ip());
             return $error === null
                 ? Response::json(['success' => true, 'message' => 'success', 'status' => 200, 'data' => []])
                 : Response::json(['success' => false, 'message' => $error, 'status' => 422, 'data' => []], 422);
