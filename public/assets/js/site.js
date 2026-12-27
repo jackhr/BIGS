@@ -135,10 +135,17 @@
         $$('form[data-request-form]').forEach((form) => {
             const button = $('button[type="submit"]', form);
             const label = form.dataset.label || 'Request';
+            let sentTimer = null;   // clears the thank-you (and the form again) 5 seconds after a request is sent
+            const clearSent = () => {
+                clearTimeout(sentTimer);
+                sentTimer = null;
+                if ($('.form-status', form).classList.contains('is-sent')) status(form, '');
+            };
             $$('input, textarea', form).forEach((input) => input.addEventListener('input', () => input.classList.remove('fail')));
 
             form.addEventListener('submit', async (event) => {
                 event.preventDefault();
+                clearSent();
                 $$('.fail', form).forEach((el) => el.classList.remove('fail'));
                 const found = problem(form);
                 if (found) {
@@ -177,15 +184,22 @@
                     answer = null;
                 }
                 if (answer && answer.success) {
+                    // Sent: empty the form and make it ready for another request straight away. The thank-you
+                    // goes after 5 seconds, or as soon as the visitor starts on the next request. The form is
+                    // emptied again then, in case the browser refilled it (some browsers' autofill does).
                     form.reset();
-                    status(form, `<div class="green"><h3>Thank you for your ${escapeHtml(label)} Request</h3><h4>We'll get back to you as soon as possible</h4></div>`);
-                    button.hidden = true;
-                    return;
+                    status(form, `<div class="green"><h3>Thank you for your ${escapeHtml(label)} Request</h3><h4>We'll get back to you as soon as possible</h4></div>`, 'is-sent');
+                    sentTimer = setTimeout(() => {
+                        sentTimer = null;
+                        form.reset();
+                        status(form, '');
+                    }, 5000);
+                } else {
+                    const message = answer && answer.message && answer.message !== 'error'
+                        ? answer.message
+                        : 'Try reloading this page and resubmitting, or call us.';
+                    status(form, `<div class="red"><h3>We couldn't send your ${escapeHtml(label)} Request</h3><h4>${escapeHtml(message)}</h4></div>`);
                 }
-                const message = answer && answer.message && answer.message !== 'error'
-                    ? answer.message
-                    : 'Try reloading this page and resubmitting, or call us.';
-                status(form, `<div class="red"><h3>We couldn't send your ${escapeHtml(label)} Request</h3><h4>${escapeHtml(message)}</h4></div>`);
                 if (captchaOn && window.hcaptcha) {
                     window.hcaptcha.reset();   // a token works once: the visitor ticks the box again
                     button.disabled = true;
@@ -193,6 +207,9 @@
                     button.disabled = false;
                 }
             });
+
+            // Starting on a new request clears the last one's thank-you (and keeps the timer from emptying it).
+            form.addEventListener('input', clearSent);
         });
     }
 
