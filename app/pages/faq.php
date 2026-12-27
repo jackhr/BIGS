@@ -4,6 +4,7 @@ $page = 'faq';
 $path = '/faq';
 $title = 'Frequently Asked Questions - Bigs Car Rental & Taxi Service';
 $description = 'Who can drive my rental car in Antigua? Can Bigs deliver my rental car to my hotel? Where may I drive my rental vehicle?';
+$schema = ['nodes' => [faq_page_schema($faqs)]];
 include __DIR__ . '/../partials/header.php';
 ?>
 

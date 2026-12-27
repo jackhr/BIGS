@@ -9,6 +9,7 @@ $page = 'rentals';
 $path = '/';
 $title = 'Bigs Car Rental Antigua - Cars, Jeeps, Trucks, Vans and Luxury Vehicles';
 $description = 'Reliable rental cars in Antigua and best service on the island. Bigs make its easy to stop searching and start driving.';
+$schema = ['business' => fleet_catalog_schema($vehicles)];
 include __DIR__ . '/../partials/header.php';
 // Only the tabs for categories that have a vehicle in the fleet.
 $inFleet = array_unique(array_column($vehicles, 'type'));

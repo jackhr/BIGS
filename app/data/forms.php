@@ -11,15 +11,16 @@ use Core\View;
 /*
  * The taxi and VIP escort request forms (POST /api/taxi and /api/vip, sent by public/assets/js/site.js): the spam
  * checks (hidden field, rate limit, hCaptcha), storing the request (transfer_requests, listed in the admin under
- * Requests) and the email to the office. Bookings for rental cars go through HQ Rentals, not through here.
+ * Requests), the email to the office and the customer's confirmation. Bookings for rental cars go through HQ
+ * Rentals, not through here.
  */
 
 const FORM_HONEYPOT = 'h826r2whj4fi_cjz8jxs2zuwahhhk6';
 
-/** The two request forms: [scope => [subject, what the customer asked for]]. */
+/** The two request forms: [scope => [office email subject, what the customer asked for, customer email subject]]. */
 const TRANSFER_KINDS = [
-    'taxi' => ['Taxi Request - BigsCarRental.Com', 'a Taxi'],
-    'vip' => ['VIP Escort Request - BigsCarRental.Com', 'a VIP Escort'],
+    'taxi' => ['Taxi Request - BigsCarRental.Com', 'a Taxi', 'Your Taxi Request - Bigs Car Rental'],
+    'vip' => ['VIP Escort Request - BigsCarRental.Com', 'a VIP Escort', 'Your VIP Escort Request - Bigs Car Rental'],
 ];
 
 /** What the office can mark a stored request as (the admin's Requests screens). */
@@ -79,14 +80,14 @@ function rate_limit_allow(string $scope, string $ip, int $max, int $windowSecond
 }
 
 /**
- * Checks a taxi or VIP escort request, stores it and emails it to the office. Returns null when done, or a message
+ * Checks a taxi or VIP escort request, stores it, emails it to the office and sends the customer a confirmation. Returns null when done, or a message
  * for the customer. The rules are the old site's: name, email, both places, date and time and 1 to 99 passengers
  * are required; the phone is optional; the earliest date is tomorrow (call to book for today), the latest a year
  * ahead. Once stored, the request is not lost if the email fails: the office sees it in the admin.
  */
 function transfer_request_send(string $kind, array $data, string $ip = ''): ?string
 {
-    [$subject, $what] = TRANSFER_KINDS[$kind];
+    [$subject, $what, $customerSubject] = TRANSFER_KINDS[$kind];
     $name = form_field($data, 'name', 120);
     $email = form_field($data, 'email', 190);
     $phone = form_field($data, 'phone', 30);
@@ -136,12 +137,7 @@ function transfer_request_send(string $kind, array $data, string $ip = ''): ?str
     );
     $id = Db::insertId();
 
-    $recipients = notify_addresses('requests');
-    if ($recipients === []) {
-        error_log('Request form: ' . $kind . ' request #' . $id . ' stored, but CONTACT_EMAIL is not set so it was not emailed');
-        return null;
-    }
-    $html = View::render(BASE_PATH . '/app/partials/emails/transfer.php', [
+    $emailData = [
         'what' => $what,
         'name' => $name,
         'email' => $email,
@@ -152,11 +148,21 @@ function transfer_request_send(string $kind, array $data, string $ip = ''): ?str
         'time' => $time->format('H:i'),
         'passengers' => $passengers,
         'details' => $details,
-    ]);
-    if (!Mail::send($recipients, $subject, $html, replyTo: $email)) {
+    ];
+    $recipients = notify_addresses('requests');
+    if ($recipients === []) {
+        error_log('Request form: ' . $kind . ' request #' . $id . ' stored, but CONTACT_EMAIL is not set so the office was not emailed');
+    } elseif (!Mail::send($recipients, $subject, View::render(BASE_PATH . '/app/partials/emails/transfer.php', $emailData), replyTo: $email)) {
         error_log('Request form: ' . $kind . ' request #' . $id . ' stored, but the email could not be sent');
-        // Stored, so the office can still see it in the admin; tell the customer to make sure.
+        // Stored, so the office can still see it in the admin; tell the customer to make sure. No confirmation
+        // email then: it would say the opposite.
         return 'Your request was saved, but we could not email it. Please call us on +1 (268) 772-9900 to make sure we have it.';
+    }
+
+    // The customer's copy: what they asked for, and that the office will confirm. Replies go to the office.
+    $customerHtml = View::render(BASE_PATH . '/app/partials/emails/transfer-customer.php', $emailData);
+    if (!Mail::send($email, $customerSubject, $customerHtml, replyTo: $recipients[0] ?? null)) {
+        error_log('Request form: ' . $kind . ' request #' . $id . ' stored and sent to the office, but the customer\'s confirmation could not be sent');
     }
     return null;
 }

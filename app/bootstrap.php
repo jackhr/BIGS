@@ -9,3 +9,4 @@ require __DIR__ . '/data/rich_text.php';
 require __DIR__ . '/data/vehicles.php';
 require __DIR__ . '/data/content.php';
 require __DIR__ . '/data/forms.php';
+require __DIR__ . '/data/structured_data.php';

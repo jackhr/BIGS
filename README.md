@@ -11,7 +11,13 @@ menu) and Book Now.
   (bigs-car-rental-2.bigscarrental.com); this site never sees a booking.
 - **Taxi and VIP escort requests** are forms on `/taxi` and `/vip`. Each request is stored (`transfer_requests`,
   listed in the admin under Requests, where the office marks it confirmed or cancelled) and emailed to the office
-  (the addresses in `CONTACT_EMAIL`). The forms have a hidden spam field, a rate limit and hCaptcha.
+  (the addresses in `CONTACT_EMAIL`); the customer gets a confirmation with their details, saying the office will
+  confirm (replies go to the office). The forms have a hidden spam field, a rate limit and hCaptcha.
+- **Structured data for search engines**: every page (except the 404) carries the business's details as schema.org
+  JSON-LD (`app/data/structured_data.php`): name, email, both phone numbers, English Harbour. The home page adds the
+  rental fleet (each car, its seats, 4WD, transmission and prices) and `/faq` every question and answer; both come
+  from the database, so they follow the admin. Keep the business details in step with the Contact page and the
+  footer when those change.
 - **Content is edited in the admin portal** at `/admin`: the vehicles and their three fleets (rental, taxi,
   VIP), the home page intro and its feature boxes, the FAQ (starred questions also appear on the home page under
   "Things to Know About Your Rental") and the Antigua page's text and links. Formatted texts are written in a

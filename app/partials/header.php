@@ -7,6 +7,7 @@
  *   $title        the <title>
  *   $description  meta description
  *   $scripts      scripts from outside hosts (optional; e.g. captcha_script()), loaded deferred
+ *   $schema       additions to the structured data (optional; see app/data/structured_data.php)
  *
  * Search engines may list the site on production only: every page outside production (staging, local) and the
  * 404 page say noindex.
@@ -36,6 +37,9 @@ $nav = [
     <meta property="og:title" content="<?= e($title) ?>">
     <meta property="og:description" content="<?= e($description) ?>">
     <meta property="og:image" content="<?= e(url('/assets/img/bgs/AntiguaShirleyHeightsView-TSstock-iSP5064704Large.jpg')) ?>">
+<?php if (($page ?? '') !== 'not-found') { ?>
+    <?= structured_data_tag($schema ?? []) ?>
+<?php } ?>
     <link rel="icon" type="image/png" href="<?= e(asset('img/bigs-logo.png')) ?>">
     <link rel="preload" href="<?= e(asset('fonts/plus-jakarta-sans.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
